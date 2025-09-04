@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Atividade 2 - DOM</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 30px;
+      background: linear-gradient(135deg, #74ebd5, #ACB6E5);
+      color: #222;
+    }
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+    }
+    .caixa {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      padding: 20px;
+      margin: 20px auto;
+      max-width: 600px;
+    }
+    button {
+      margin: 5px;
+      padding: 8px 16px;
+      border-radius: 8px;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      background: #4CAF50;
+      color: white;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    #contador {
+      font-weight: bold;
+      margin-left: 10px;
+      font-size: 18px;
+      color: #4CAF50;
+    }
+    #saida p {
+      background: #f1f1f1;
+      padding: 8px;
+      border-radius: 8px;
+      margin: 6px 0;
+    }
+    input[type="text"], select {
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      width: 95%;
+      margin-top: 10px;
+    }
+    .info {
+      margin-top: 8px;
+      font-size: 14px;
+      color: #333;
+    }
+    hr {
+      margin: 20px 0;
+      border: none;
+      border-top: 1px solid #ddd;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>🟢 Atividade DOM – Interatividade</h2>
+
+  <div class="caixa">
+    <button id="btnIncrementa">Incrementar</button>
+    <button id="btnDecrementa">Decrementar</button>
+    <span>Contador:</span><span id="contador">0</span>
+  </div>
+
+  <div class="caixa">
+    <input type="text" id="campoTexto" placeholder="Digite uma mensagem e pressione Enter">
+    <div class="info">Caracteres (sem espaços): <span id="charCount">0</span></div>
+    <div id="saida"></div>
+  </div>
+
+  <div class="caixa">
+    <label for="tipoItem">Escolha o tipo de lista:</label>
+    <select id="tipoItem">
+      <option value="ul">Lista não ordenada</option>
+      <option value="ol">Lista ordenada</option>
+    </select>
+    <button id="btnAdicionarItem">Adicionar Item</button>
+    <div id="listas"></div>
+  </div>
+
+  <div class="caixa" style="text-align: center;">
+    <button id="btnReset" style="background:#f44336;">Resetar tudo</button>
+  </div>
+
+  <script>
+    const btnIncrementa = document.getElementById("btnIncrementa");
+    const btnDecrementa = document.getElementById("btnDecrementa");
+    const contador = document.getElementById("contador");
+    let valor = 0;
+
+    btnIncrementa.addEventListener("click", () => {
+      valor++;
+      contador.textContent = valor;
+    });
+
+    btnDecrementa.addEventListener("click", () => {
+      if (valor > 0) {
+        valor--;
+        contador.textContent = valor;
+      } else {
+        alert("O contador já está em zero!");
+      }
+    });
+
+    const campoTexto = document.getElementById("campoTexto");
+    const saida = document.getElementById("saida");
+    const charCount = document.getElementById("charCount");
+
+    campoTexto.addEventListener("input", () => {
+      const texto = campoTexto.value.replace(/\s/g, "");
+      charCount.textContent = texto.length;
+    });
+
+    campoTexto.addEventListener("keypress", (e) => {
+      if (e.key === "Enter" && campoTexto.value.trim() !== "") {
+        const p = document.createElement("p");
+        p.textContent = campoTexto.value;
+        saida.appendChild(p);
+        campoTexto.value = "";
+        charCount.textContent = 0;
+      }
+    });
+
+    const btnAdicionarItem = document.getElementById("btnAdicionarItem");
+    const tipoItem = document.getElementById("tipoItem");
+    const listas = document.getElementById("listas");
+
+    btnAdicionarItem.addEventListener("click", () => {
+      let lista = listas.querySelector(tipoItem.value);
+      if (!lista) {
+        lista = document.createElement(tipoItem.value);
+        listas.appendChild(lista);
+      }
+      const li = document.createElement("li");
+      li.textContent = "Novo item";
+      lista.appendChild(li);
+    });
+
+    const btnReset = document.getElementById("btnReset");
+    btnReset.addEventListener("click", () => {
+      valor = 0;
+      contador.textContent = valor;
+      saida.innerHTML = "";
+      listas.innerHTML = "";
+      campoTexto.value = "";
+      charCount.textContent = 0;
+    });
+  </script>
+</body>
+</html>
